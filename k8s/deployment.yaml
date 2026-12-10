@@ -13,14 +13,26 @@ spec:
         app: llm
     spec:
       containers:
-      - name: llm
+            - name: llm
         image: YOUR_ECR_URL/eks-llm:latest
         ports:
-        - containerPort: 8000
-                        resources:
-          limits:
-            cpu: "500m"
-            memory: "512Mi"
+                - containerPort: 8000
+        resources:
           requests:
-            cpu: "250m"
-            memory: "256Mi"
+            cpu: "1000m"
+            memory: "4Gi"
+          limits:
+            cpu: "2000m"
+            memory: "6Gi"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 120
+          periodSeconds: 20
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 120
+          periodSeconds: 10
